@@ -131,6 +131,15 @@ TEST(Io, UncompressedOutputIsXml) {
     EXPECT_NE(xml.find("<project version="), std::string::npos);
 }
 
+TEST(Io, CompressedOutputXYY) {
+    PlotSpec s;
+    s.yAxisTitle  = "Temperature (°C)";   // left axis
+    s.y2AxisTitle = "Pressure (kPa)";     // right axis
+    s.curves.push_back({"temp",     {0, 1, 2, 3}, {0, 1, 4, 9}, CurveType::Line, {}, 0});
+    s.curves.push_back({"pressure", {0, 1, 2, 3}, {9, 4, 1, 0}, CurveType::Line, {}, 1});
+    ASSERT_TRUE(writeLabPlotProject("xyy.lml", s));
+}
+
 // --------------------------------------------------------------------------
 // Structure
 // --------------------------------------------------------------------------
